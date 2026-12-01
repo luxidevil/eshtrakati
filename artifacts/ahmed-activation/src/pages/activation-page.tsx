@@ -67,14 +67,14 @@ export default function ActivationPage() {
           <div className="mb-5">
             <YouTubePlayIcon className="w-16 h-11 drop-shadow-[0_0_20px_rgba(255,0,0,0.4)]" />
           </div>
-          <h1 className="text-3xl font-display font-bold gold-gradient-text tracking-widest text-center">
-            YouTube Premium
+          <h1 className="text-3xl font-display font-bold gold-gradient-text tracking-wide text-center">
+            يوتيوب بريميوم
           </h1>
-          <p className="text-primary/80 tracking-[0.15em] text-sm uppercase mt-2 font-semibold">
-            3 Month Premium
+          <p className="text-primary/80 text-sm mt-2 font-semibold">
+            اشتراك بريميوم ٣ أشهر
           </p>
-          <p className="text-muted-foreground/60 tracking-[0.2em] text-[10px] uppercase mt-3 font-medium">
-            Powered by Eshtrakati Store
+          <p className="text-muted-foreground/60 text-xs mt-3 font-medium">
+            بإدارة متجر اشتراكاتي
           </p>
         </div>
 
@@ -92,17 +92,18 @@ export default function ActivationPage() {
                   <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                     <KeyRound className="w-6 h-6 text-primary" />
                   </div>
-                  <CardTitle>Enter Your Activation Code</CardTitle>
+                  <CardTitle>أدخل كود التفعيل</CardTitle>
                   <CardDescription className="text-foreground/60">
-                    Activate your YouTube Premium 3-month subscription
+                    فعّل اشتراك يوتيوب بريميوم لمدة ٣ أشهر
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <form onSubmit={handleRedeem} className="space-y-6">
                     <div className="space-y-2">
-                      <Label htmlFor="code" className="sr-only">Activation Code</Label>
+                      <Label htmlFor="code" className="sr-only">كود التفعيل</Label>
                       <Input
                         id="code"
+                        dir="ltr"
                         placeholder="XXXX-XXXX-XXXX-XXXX"
                         className="text-center text-lg tracking-widest uppercase font-mono h-14 bg-black/40 border-primary/30 focus:border-primary/80 placeholder:text-muted-foreground/30"
                         value={code}
@@ -120,37 +121,37 @@ export default function ActivationPage() {
                         className="p-4 rounded-lg bg-primary/5 border border-primary/20 text-center"
                       >
                         <Loader2 className="w-6 h-6 animate-spin text-primary mx-auto mb-2" />
-                        <p className="text-sm text-foreground/70">Activating your code...</p>
-                        <p className="text-xs text-muted-foreground mt-1">This may take 20-30 seconds</p>
+                        <p className="text-sm text-foreground/70">جاري تفعيل الكود...</p>
+                        <p className="text-xs text-muted-foreground mt-1">قد يستغرق هذا ٢٠-٣٠ ثانية</p>
                       </motion.div>
                     )}
 
                     {redeemMutation.isSuccess && !redeemMutation.data?.success && (
                       <div className="p-3 rounded-md bg-destructive/10 border border-destructive/20 text-destructive text-sm text-center">
-                        {redeemMutation.data?.message || "Invalid or expired code."}
+                        {redeemMutation.data?.message || "الكود غير صالح أو منتهي الصلاحية."}
                       </div>
                     )}
 
                     {redeemMutation.isError && (
                       <div className="p-3 rounded-md bg-destructive/10 border border-destructive/20 text-destructive text-sm text-center">
-                        Something went wrong. Please try again.
+                        حدث خطأ ما، يرجى المحاولة مرة أخرى.
                       </div>
                     )}
 
                     <Button
                       type="submit"
                       variant="gold"
-                      className="w-full h-12 text-sm tracking-wider uppercase"
+                      className="w-full h-12 text-sm"
                       disabled={redeemMutation.isPending || !code.trim()}
                     >
                       {redeemMutation.isPending ? (
                         <>
-                          <Loader2 className="w-5 h-5 animate-spin mr-2" />
-                          Activating...
+                          <Loader2 className="w-5 h-5 animate-spin ml-2" />
+                          جاري التفعيل...
                         </>
                       ) : (
                         <>
-                          Verify Code <ArrowRight className="w-4 h-4 ml-2" />
+                          تحقق من الكود <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
                         </>
                       )}
                     </Button>
@@ -178,15 +179,15 @@ export default function ActivationPage() {
                   >
                     <CheckCircle2 className="w-10 h-10 text-emerald-500 drop-shadow-[0_0_15px_rgba(16,185,129,0.5)]" />
                   </motion.div>
-                  <CardTitle className="text-3xl gold-gradient-text">Code Activated!</CardTitle>
+                  <CardTitle className="text-3xl gold-gradient-text">تم تفعيل الكود!</CardTitle>
                   <CardDescription className="text-base text-foreground/80 mt-2">
-                    Click the link below to activate YouTube Premium on your Google account
+                    اضغط على الرابط بالأسفل لتفعيل يوتيوب بريميوم على حسابك في قوقل
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="bg-black/30 rounded-xl p-5 border border-primary/20 space-y-4">
-                    <p className="text-xs uppercase tracking-wider text-muted-foreground text-center mb-3">
-                      Your Activation Link
+                    <p className="text-xs text-muted-foreground text-center mb-3">
+                      رابط التفعيل الخاص بك
                     </p>
                     <a
                       href={activationLink}
@@ -196,10 +197,10 @@ export default function ActivationPage() {
                     >
                       <Button
                         variant="gold"
-                        className="w-full h-12 text-sm tracking-wider uppercase"
+                        className="w-full h-12 text-sm"
                       >
-                        <ExternalLink className="w-4 h-4 mr-2" />
-                        Open Activation Link
+                        <ExternalLink className="w-4 h-4 ml-2" />
+                        فتح رابط التفعيل
                       </Button>
                     </a>
                     <button
@@ -209,12 +210,12 @@ export default function ActivationPage() {
                       {copied ? (
                         <>
                           <Check className="w-3.5 h-3.5 text-emerald-500" />
-                          <span className="text-emerald-500">Copied to clipboard!</span>
+                          <span className="text-emerald-500">تم نسخ الرابط!</span>
                         </>
                       ) : (
                         <>
                           <Copy className="w-3.5 h-3.5" />
-                          <span>Copy link to clipboard</span>
+                          <span>نسخ الرابط</span>
                         </>
                       )}
                     </button>
@@ -223,21 +224,21 @@ export default function ActivationPage() {
                   <div className="grid grid-cols-3 gap-3">
                     <div className="flex flex-col items-center gap-2 bg-black/20 rounded-lg p-3 border border-white/5">
                       <MonitorOff className="w-5 h-5 text-primary" />
-                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground text-center leading-tight">Ad-Free Videos</span>
+                      <span className="text-[11px] text-muted-foreground text-center leading-tight">بدون إعلانات</span>
                     </div>
                     <div className="flex flex-col items-center gap-2 bg-black/20 rounded-lg p-3 border border-white/5">
                       <Smartphone className="w-5 h-5 text-primary" />
-                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground text-center leading-tight">Background Play</span>
+                      <span className="text-[11px] text-muted-foreground text-center leading-tight">تشغيل بالخلفية</span>
                     </div>
                     <div className="flex flex-col items-center gap-2 bg-black/20 rounded-lg p-3 border border-white/5">
                       <Music className="w-5 h-5 text-primary" />
-                      <span className="text-[10px] uppercase tracking-wider text-muted-foreground text-center leading-tight">YouTube Music</span>
+                      <span className="text-[11px] text-muted-foreground text-center leading-tight">يوتيوب ميوزك</span>
                     </div>
                   </div>
 
                   <Button
                     variant="outline"
-                    className="w-full h-12 tracking-widest uppercase border-primary/30 hover:bg-primary/5"
+                    className="w-full h-12 border-primary/30 hover:bg-primary/5"
                     onClick={() => {
                       setStep("INPUT_CODE")
                       setCode("")
@@ -245,7 +246,7 @@ export default function ActivationPage() {
                       redeemMutation.reset()
                     }}
                   >
-                    Activate Another Code
+                    تفعيل كود آخر
                   </Button>
                 </CardContent>
               </Card>
@@ -254,11 +255,11 @@ export default function ActivationPage() {
         </AnimatePresence>
 
         <div className="mt-12 text-center space-y-1">
-          <p className="text-muted-foreground/40 text-xs tracking-widest uppercase">
-            &copy; {new Date().getFullYear()} Eshtrakati Store
+          <p className="text-muted-foreground/40 text-xs">
+            &copy; {new Date().getFullYear()} متجر اشتراكاتي
           </p>
-          <p className="text-muted-foreground/25 text-[10px] tracking-wider">
-            YouTube Premium is a trademark of Google LLC.
+          <p className="text-muted-foreground/25 text-[10px]">
+            YouTube Premium علامة تجارية مسجلة لشركة Google LLC.
           </p>
         </div>
       </div>

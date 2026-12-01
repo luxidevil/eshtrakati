@@ -37,18 +37,18 @@ async function checkActivation(rawCode: string): Promise<ActivationResult> {
       console.log(`[ACTIVATION] External API error body: ${errorText}`);
 
       if (response.status === 404) {
-        return { kind: "expired", message: "Invalid or expired code." };
+        return { kind: "expired", message: "الكود غير صالح أو منتهي الصلاحية." };
       }
       if (response.status === 504) {
-        return { kind: "error", message: "Activation server timed out. Please try again." };
+        return { kind: "error", message: "انتهت مهلة خادم التفعيل، يرجى المحاولة مرة أخرى." };
       }
       if (response.status === 502) {
-        return { kind: "error", message: "Could not reach activation server. Please try again later." };
+        return { kind: "error", message: "تعذر الوصول إلى خادم التفعيل، يرجى المحاولة لاحقاً." };
       }
       if (response.status === 400) {
-        return { kind: "error", message: "Code is required." };
+        return { kind: "error", message: "يرجى إدخال الكود." };
       }
-      return { kind: "error", message: "Activation failed." };
+      return { kind: "error", message: "فشل التفعيل." };
     }
 
     const rawBody = await response.text();
@@ -57,27 +57,27 @@ async function checkActivation(rawCode: string): Promise<ActivationResult> {
     try {
       data = JSON.parse(rawBody);
     } catch {
-      return { kind: "error", message: "Activation failed — invalid response from server." };
+      return { kind: "error", message: "فشل التفعيل — استجابة غير صالحة من الخادم." };
     }
 
     // A 200 with no Link is ambiguous (not a definitive "expired" signal), so
     // treat it as inconclusive. This also preserves the original /redeem message.
     if (!data.Link) {
-      return { kind: "error", message: "Activation failed — no link returned." };
+      return { kind: "error", message: "فشل التفعيل — لم يتم إرجاع رابط." };
     }
 
     return {
       kind: "active",
       link: data.Link,
-      message: "Your YouTube Premium activation link is ready!",
+      message: "رابط تفعيل يوتيوب بريميوم جاهز!",
     };
   } catch (err: any) {
     const isTimeout = err?.name === "TimeoutError" || err?.name === "AbortError";
     return {
       kind: "error",
       message: isTimeout
-        ? "Request timed out. The activation server is slow — please try again."
-        : "Something went wrong. Please try again later.",
+        ? "انتهت مهلة الطلب، خادم التفعيل بطيء — يرجى المحاولة مرة أخرى."
+        : "حدث خطأ ما، يرجى المحاولة لاحقاً.",
     };
   }
 }
