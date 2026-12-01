@@ -1,0 +1,20 @@
+packages:
+  "framer-motion": "For premium, smooth transitions and luxury micro-interactions"
+  "react-hook-form": "For robust form state management"
+  "@hookform/resolvers": "For form validation with Zod"
+  "date-fns": "For formatting activation and expiration dates"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For merging Tailwind classes in UI components"
+
+images:
+  - path: "artifacts/ahmed-activation/public/images/luxury-bg.png"
+    description: "Dark luxury abstract background, deep black and charcoal with subtle gold dust, soft light leaks, premium sleek texture"
+    aspect_ratio: "16:9"
+  - path: "artifacts/ahmed-activation/public/images/ahmed-logo.png"
+    description: "Minimalist luxury monogram logo 'A' or the word 'Ahmed' in metallic gold, elegant serif typography on a completely black transparent background, premium branding"
+    aspect_ratio: "1:1"
+
+notes:
+  - "The frontend relies on the generated Orval hooks from @workspace/api-client-react."
+  - "Mutations expect the payload wrapped in a { data: ... } object per Orval's generation."
+  - "Design uses a dark luxury theme with Cinzel (serif) for headings and DM Sans for body text."

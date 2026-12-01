@@ -1,0 +1,2 @@
+- [Production deployment (voucherskingdom.store)](deployment-voucherskingdom.md) — prod is an external DigitalOcean/PM2/nginx server reached over SSH, NOT Replit deploy; deploy built dist via tar-over-ssh.
+- [api-zod codegen barrel collision](api-zod-codegen-quirk.md) — after orval codegen, `git checkout lib/api-zod/src/index.ts` or typecheck fails on duplicate schema/type exports.

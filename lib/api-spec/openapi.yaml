@@ -1,0 +1,198 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: activation
+    description: Premium code activation operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /activation/redeem:
+    post:
+      operationId: redeemCode
+      tags: [activation]
+      summary: Redeem a YouTube Premium activation code
+      description: Sends the code to the YouTube Premium partners API and returns the activation link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RedeemCodeRequest"
+      responses:
+        "200":
+          description: Redemption result with activation link
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RedeemCodeResponse"
+        "400":
+          description: Invalid request or code
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /activation/check:
+    post:
+      operationId: checkCode
+      tags: [activation]
+      summary: Check whether a YouTube Premium activation code is active or expired
+      description: Checks a single code against the YouTube Premium partners API and returns its status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckCodeRequest"
+      responses:
+        "200":
+          description: Code status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckCodeResponse"
+        "400":
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "502":
+          description: Upstream check failed and the result is inconclusive
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /activation/codes:
+    get:
+      operationId: listCodes
+      tags: [activation]
+      summary: List all activation codes (admin)
+      description: Returns all activation codes with their status
+      responses:
+        "200":
+          description: List of activation codes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListCodesResponse"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+    RedeemCodeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The premium activation code
+      required:
+        - code
+    RedeemCodeResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        link:
+          type: string
+          nullable: true
+          description: The Google activation URL
+        message:
+          type: string
+      required:
+        - success
+        - message
+    CheckCodeRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The premium activation code to check
+      required:
+        - code
+    CheckCodeResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          description: The code that was checked
+        status:
+          type: string
+          enum: [active, expired]
+          description: Whether the code is active or expired
+        message:
+          type: string
+      required:
+        - code
+        - status
+        - message
+    ActivationCode:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        plan:
+          type: string
+        isUsed:
+          type: boolean
+        usedByEmail:
+          type: string
+          nullable: true
+        usedAt:
+          type: string
+          nullable: true
+        expiresAt:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+      required:
+        - id
+        - code
+        - plan
+        - isUsed
+        - createdAt
+    ListCodesResponse:
+      type: object
+      properties:
+        codes:
+          type: array
+          items:
+            $ref: "#/components/schemas/ActivationCode"
+      required:
+        - codes
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required:
+        - error
+        - message
